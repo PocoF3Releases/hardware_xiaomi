@@ -36,3 +36,16 @@ prebuilt_etc {
     sub_dir: "permissions",
     system_ext_specific: true,
 }
+
+java_test_host {
+    name: "XiaomiDolbyUnitTests",
+    srcs: [
+        "src/co/aospa/dolby/xiaomi/DolbyConstants.kt",
+        "src/co/aospa/dolby/xiaomi/DolbyEndpointPolicy.kt",
+        "src/co/aospa/dolby/xiaomi/DolbyRetryPolicy.kt",
+        "src/co/aospa/dolby/xiaomi/DolbyWireCodec.kt",
+        "src/co/aospa/dolby/xiaomi/GameEffectBackend.kt",
+        "tests/*.kt",
+    ],
+    static_libs: ["junit"],
+}
