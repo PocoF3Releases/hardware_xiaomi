@@ -16,7 +16,13 @@ public class VolumeListenerReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (context == null) {
+        if (context == null || intent == null
+                || intent.getIntExtra(EXTRA_STREAM, -1) != AudioManager.STREAM_MUSIC) {
+            return;
+        }
+        String action = intent.getAction();
+        if (!AudioManager.VOLUME_CHANGED_ACTION.equals(action)
+                && !AudioManager.STREAM_DEVICES_CHANGED_ACTION.equals(action)) {
             return;
         }
         syncVolume(context.getSystemService(AudioManager.class));
