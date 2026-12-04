@@ -16,13 +16,19 @@ import org.json.JSONObject
 import vendor.xiaomi.hardware.mlipay.V1_1.IMlipayService
 
 class IfaaService : Service() {
-    private var _mlipayService: IMlipayService? = null
+    private val mlipayServiceLock = Any()
+    private var mlipayConnection: MlipayConnection? = null
 
-    private val mlipayServiceDeathRecipient =
-        IHwBinder.DeathRecipient {
-            Log.i(LOG_TAG, "mlipay service died")
-            _mlipayService = null
+    private inner class MlipayConnection(val service: IMlipayService) : IHwBinder.DeathRecipient {
+        override fun serviceDied(cookie: Long) {
+            synchronized(mlipayServiceLock) {
+                if (mlipayConnection === this) {
+                    mlipayConnection = null
+                    Log.i(LOG_TAG, "mlipay service died")
+                }
+            }
         }
+    }
 
     private val mBinder =
         object : IfaaManagerService.Stub() {
@@ -120,14 +126,25 @@ class IfaaService : Service() {
 
     override fun onBind(intent: Intent) = mBinder
 
-    private fun getMlipayService() =
-        _mlipayService
-            ?: runCatching { IMlipayService.getService(true) }
-                .onSuccess {
-                    _mlipayService = it
-                    it.linkToDeath(mlipayServiceDeathRecipient, 0)
-                }
-                .getOrNull()
+    private fun getMlipayService(): IMlipayService? {
+        synchronized(mlipayServiceLock) {
+            mlipayConnection?.let { return it.service }
+        }
+
+        // A retrying HIDL service lookup can block while the HAL starts.
+        val service = runCatching { IMlipayService.getService(true) }.getOrNull() ?: return null
+        return synchronized(mlipayServiceLock) {
+            mlipayConnection?.let { return@synchronized it.service }
+
+            val connection = MlipayConnection(service)
+            if (!runCatching { service.linkToDeath(connection, 0) }.getOrDefault(false)) {
+                return@synchronized null
+            }
+
+            mlipayConnection = connection
+            service
+        }
+    }
 
     private fun initExtString(): String {
         val obj = JSONObject()
