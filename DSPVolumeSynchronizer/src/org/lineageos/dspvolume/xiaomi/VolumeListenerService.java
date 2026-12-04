@@ -32,8 +32,10 @@ public class VolumeListenerService extends Service {
         super.onCreate();
         mAudioManager = getSystemService(AudioManager.class);
         // Once per service lifetime, not once per onStartCommand/sticky restart.
-        registerReceiver(mReceiver, new IntentFilter(VolumeListenerReceiver.ACTION_VOLUME_CHANGED),
-                Context.RECEIVER_NOT_EXPORTED);
+        IntentFilter filter = new IntentFilter(AudioManager.VOLUME_CHANGED_ACTION);
+        // Switching to a device with a saved media volume may not emit a volume change.
+        filter.addAction(AudioManager.STREAM_DEVICES_CHANGED_ACTION);
+        registerReceiver(mReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
         if (mAudioManager != null) {
             try {
                 // This platform-signed service already runs as android.uid.system.
