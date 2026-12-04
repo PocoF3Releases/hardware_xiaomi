@@ -113,9 +113,18 @@ class DolbyProtocolTest {
             "audio_game_sound_effect_switch=off;audio_game_sound_mode_switch=off",
             QcomGameEffect.disable(),
         )
+        assertEquals(
+            "audio_game_sound_effect_switch=off;audio_game_sound_mode_switch=off;" +
+                "audio_game_package_name=$valid",
+            QcomGameEffect.disable(valid),
+        )
         listOf(valid + "a", "com.foo;hifi_mode=true", "").forEach { invalid ->
             assertTrue(
                 runCatching { QcomGameEffect.enable(invalid) }.exceptionOrNull()
+                    is IllegalArgumentException
+            )
+            assertTrue(
+                runCatching { QcomGameEffect.disable(invalid) }.exceptionOrNull()
                     is IllegalArgumentException
             )
         }
