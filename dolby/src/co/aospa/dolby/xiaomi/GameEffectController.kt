@@ -296,18 +296,17 @@ internal class GameEffectController private constructor(context: Context) {
         handler.postDelayed(reconcileRunnable, delayMs)
     }
 
+    private fun isGameAudioEligible(packageName: String): Boolean =
+        isEnabled() && packageName in games() && isPackageSupported(packageName) &&
+            !isSpatialAudioEnabled() && isMediaPlaybackMode() && isSupportedRoute()
+
     private val reconcileRunnable = Runnable {
         val revision = reconcileRevision.get()
         if (handledRevision != revision) {
             handledRevision = revision
             retry.reset()
         }
-        val foreground = foregroundPackage()
-        val target = foreground?.takeIf {
-            isEnabled() && it in games() && isSupportedRoute() && !isSpatialAudioEnabled() &&
-                isMediaPlaybackMode() &&
-                isPackageSupported(it)
-        }
+        val target = foregroundPackage()?.takeIf(::isGameAudioEligible)
         if (target == null) {
             clearEffect(force = appliedPackage != null)
             publish(error = false)
@@ -322,9 +321,8 @@ internal class GameEffectController private constructor(context: Context) {
 
         try {
             applyTuning(target, tuning)
-            // Communication or routing may change during the synchronous HAL command.
-            // Never publish an active game after that transition.
-            if (!isMediaPlaybackMode() || !isSupportedRoute()) {
+            // The request can lose eligibility or foreground focus while the HAL is in flight.
+            if (!isGameAudioEligible(target) || foregroundPackage() != target) {
                 clearEffect(force = true)
                 publish(error = false)
                 return@Runnable
