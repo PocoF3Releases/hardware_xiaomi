@@ -60,8 +60,7 @@ internal class DolbyController private constructor(private val context: Context)
                     quietWindow
                 } catch (cancel: CancellationException) {
                     throw cancel
-                } catch (error: RuntimeException) {
-                    publishFailure(error)
+                } catch (_: RuntimeException) {
                     retry.nextDelay()
                 }
                 delayMs?.let { retryAfter ->
@@ -86,9 +85,14 @@ internal class DolbyController private constructor(private val context: Context)
                 if (initialize) target.ensureInitialized()
                 target.action()
             } catch (error: RuntimeException) {
-                if (recoverOnFailure && error !is CancellationException) {
-                    Log.w("DolbyController", "Audio transaction failed", error)
-                    requestRestore()
+                if (error !is CancellationException) {
+                    if (recoverOnFailure) {
+                        Log.w("DolbyController", "Audio transaction failed", error)
+                        requestRestore()
+                    } else {
+                        // Publish restore failure before a later transaction can publish success.
+                        publishFailure(error)
+                    }
                 }
                 throw error
             }
