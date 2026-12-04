@@ -76,6 +76,7 @@ internal class GameEffectController private constructor(context: Context) {
 
     private var appliedPackage: String? = null
     private var appliedTuning: GameEffectTuning? = null
+    private var qcomPackageToClear: String? = null
     private var pendingClear = backend == GameEffectBackend.QCOM_QDSP
     private var communicationActive: Boolean? = null
     private val retry = DolbyRetryPolicy()
@@ -380,7 +381,10 @@ internal class GameEffectController private constructor(context: Context) {
 
     private fun applyTuning(packageName: String, tuning: GameEffectTuning) {
         if (backend == GameEffectBackend.QCOM_QDSP) {
-            writeQcomCommand(QcomGameEffect.enable(packageName), enabled = true)
+            val command = QcomGameEffect.enable(packageName)
+            // A failed acknowledgement can leave the game configuration applied.
+            qcomPackageToClear = packageName
+            writeQcomCommand(command, enabled = true)
             return
         }
         val values = intArrayOf(
@@ -419,7 +423,9 @@ internal class GameEffectController private constructor(context: Context) {
 
     private fun clearParameters() {
         if (backend == GameEffectBackend.QCOM_QDSP) {
-            writeQcomCommand(QcomGameEffect.disable(), enabled = false)
+            // The game package lets the HAL reselect ordinary playback outputs.
+            writeQcomCommand(QcomGameEffect.disable(qcomPackageToClear), enabled = false)
+            qcomPackageToClear = null
             return
         }
         var failure: RuntimeException? = null
