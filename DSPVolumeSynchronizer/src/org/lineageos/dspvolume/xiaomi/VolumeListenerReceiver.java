@@ -11,15 +11,18 @@ import android.media.AudioManager;
 import android.util.Log;
 
 public class VolumeListenerReceiver extends BroadcastReceiver {
-    static final String ACTION_VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION";
     private static final String EXTRA_STREAM = "android.media.EXTRA_VOLUME_STREAM_TYPE";
     private static final String TAG = "DSPVolumeSynchronizer";
 
     @Override
     public void onReceive(Context context, Intent intent) {
         if (context == null || intent == null
-                || !ACTION_VOLUME_CHANGED.equals(intent.getAction())
                 || intent.getIntExtra(EXTRA_STREAM, -1) != AudioManager.STREAM_MUSIC) {
+            return;
+        }
+        String action = intent.getAction();
+        if (!AudioManager.VOLUME_CHANGED_ACTION.equals(action)
+                && !AudioManager.STREAM_DEVICES_CHANGED_ACTION.equals(action)) {
             return;
         }
         syncVolume(context.getSystemService(AudioManager.class));
