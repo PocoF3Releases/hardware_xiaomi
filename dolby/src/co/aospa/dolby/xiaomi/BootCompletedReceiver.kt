@@ -27,14 +27,22 @@ class DolbyApplication : Application() {
 class BootCompletedReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        Log.d(TAG, "Received intent: ${intent.action}")
+        // The receiver is exported for the boot broadcasts, which only the
+        // system can send. Ignore explicit intents with any other action.
+        val action = intent.action
+        if (action != Intent.ACTION_BOOT_COMPLETED &&
+            action != Intent.ACTION_LOCKED_BOOT_COMPLETED) {
+            Log.w(TAG, "Ignoring unexpected intent: $action")
+            return
+        }
+        Log.d(TAG, "Received intent: $action")
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 GameEffectController.getInstance(context).start()
                 val controller = DolbyController.getInstance(context)
                 controller.awaitReady()
-                if (intent.action == Intent.ACTION_BOOT_COMPLETED) controller.onBootCompleted()
+                if (action == Intent.ACTION_BOOT_COMPLETED) controller.onBootCompleted()
             } catch (error: RuntimeException) {
                 Log.e(TAG, "Dolby initialization failed", error)
             } finally { pending.finish() }
