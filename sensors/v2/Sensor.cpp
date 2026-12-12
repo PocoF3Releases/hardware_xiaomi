@@ -78,10 +78,19 @@ Sensor::Sensor(int32_t sensorHandle, ISensorsEventCallback* callback)
     mSensorInfo.fifoMaxEventCount = 0;
     mSensorInfo.requiredPermission = "";
     mSensorInfo.flags = 0;
-    mRunThread = std::thread(startThread, this);
+}
+
+void Sensor::start() {
+    // Dispatch run() only after the derived sensor has initialized its poll descriptors.
+    if (!mStopThread) mRunThread = std::thread(&Sensor::run, this);
 }
 
 Sensor::~Sensor() {
+    stop();
+}
+
+void Sensor::stop() {
+    if (!mRunThread.joinable()) return;
     // Ensure that lock is unlocked before calling mRunThread.join() or a
     // deadlock will occur.
     {
@@ -90,6 +99,7 @@ Sensor::~Sensor() {
         mIsEnabled = false;
         mWaitCV.notify_all();
     }
+    interruptPoll();
     mRunThread.join();
 }
 
@@ -133,10 +143,6 @@ Result Sensor::flush() {
     mCallback->postEvents(evs, isWakeUpSensor());
 
     return Result::OK;
-}
-
-void Sensor::startThread(Sensor* sensor) {
-    sensor->run();
 }
 
 void Sensor::run() {
@@ -232,14 +238,14 @@ SysfsPollingOneShotSensor::SysfsPollingOneShotSensor(
 
     int rc;
 
-    rc = pipe(mWaitPipeFd);
+    rc = pipe2(mWaitPipeFd, O_CLOEXEC | O_NONBLOCK);
     if (rc < 0) {
         mWaitPipeFd[0] = -1;
         mWaitPipeFd[1] = -1;
         ALOGE("failed to open wait pipe: %d", rc);
     }
 
-    mPollFd = open(pollPath.c_str(), O_RDONLY);
+    mPollFd = open(pollPath.c_str(), O_RDONLY | O_CLOEXEC);
     if (mPollFd < 0) {
         ALOGE("failed to open poll fd: %d", mPollFd);
     }
@@ -261,7 +267,11 @@ SysfsPollingOneShotSensor::SysfsPollingOneShotSensor(
 }
 
 SysfsPollingOneShotSensor::~SysfsPollingOneShotSensor() {
-    interruptPoll();
+    stop();
+    if (mPollFd >= 0) close(mPollFd);
+    for (int fd : mWaitPipeFd) {
+        if (fd >= 0) close(fd);
+    }
 }
 
 void SysfsPollingOneShotSensor::writeEnable(bool enable) {
@@ -317,8 +327,9 @@ void SysfsPollingOneShotSensor::run() {
         } else {
             // Cannot hold lock while polling.
             runLock.unlock();
-            int rc = poll(mPolls, 2, -1);
+            int rc = TEMP_FAILURE_RETRY(poll(mPolls, 2, -1));
             runLock.lock();
+            if (mStopThread) break;
 
             if (rc < 0) {
                 ALOGE("failed to poll: %d", rc);
@@ -326,7 +337,8 @@ void SysfsPollingOneShotSensor::run() {
                 continue;
             }
 
-            if (mPolls[1].revents == mPolls[1].events && readFd(mPollFd)) {
+            if (mIsEnabled && mMode == OperationMode::NORMAL &&
+                (mPolls[1].revents & POLLPRI) && readFd(mPollFd)) {
                 activate(false, false, false);
                 mCallback->postEvents(readEvents(), isWakeUpSensor());
             } else if (mPolls[0].revents == mPolls[0].events) {
@@ -340,7 +352,7 @@ void SysfsPollingOneShotSensor::interruptPoll() {
     if (mWaitPipeFd[1] < 0) return;
 
     char c = '1';
-    write(mWaitPipeFd[1], &c, sizeof(c));
+    TEMP_FAILURE_RETRY(write(mWaitPipeFd[1], &c, sizeof(c)));
 }
 
 std::vector<Event> SysfsPollingOneShotSensor::readEvents() {
@@ -378,11 +390,12 @@ bool UdfpsSensor::readFd(const int fd) {
         ALOGE("failed to seek: %d", rc);
         return false;
     }
-    rc = read(fd, &buffer, sizeof(buffer));
-    if (rc < 0) {
+    rc = read(fd, buffer, sizeof(buffer) - 1);
+    if (rc <= 0) {
         ALOGE("failed to read state: %d", rc);
         return false;
     }
+    buffer[rc] = 0;
     rc = sscanf(buffer, "%d,%d,%d", &mScreenX, &mScreenY, &state);
     if (rc == 1) {
         // If fod_press_status contains only one value,

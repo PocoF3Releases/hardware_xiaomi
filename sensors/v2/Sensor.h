@@ -51,6 +51,8 @@ class Sensor {
   public:
     Sensor(int32_t sensorHandle, ISensorsEventCallback* callback);
     virtual ~Sensor();
+    void start();
+    void stop();
 
     const SensorInfo& getSensorInfo() const;
     virtual void batch(int32_t samplingPeriodNs);
@@ -64,7 +66,7 @@ class Sensor {
   protected:
     virtual void run();
     virtual std::vector<Event> readEvents();
-    static void startThread(Sensor* sensor);
+    virtual void interruptPoll() {}
 
     bool isWakeUpSensor();
 
@@ -73,7 +75,7 @@ class Sensor {
     int64_t mLastSampleTimeNs;
     SensorInfo mSensorInfo;
 
-    std::atomic_bool mStopThread;
+    std::atomic_bool mStopThread{false};
     std::condition_variable mWaitCV;
     std::mutex mRunMutex;
     std::thread mRunThread;
@@ -114,7 +116,7 @@ class SysfsPollingOneShotSensor : public OneShotSensor {
     std::ofstream mEnableStream;
 
   private:
-    void interruptPoll();
+    void interruptPoll() override;
 
     struct pollfd mPolls[2];
     int mWaitPipeFd[2];
@@ -158,8 +160,8 @@ class UdfpsSensor : public SysfsPollingOneShotSensor {
     virtual bool readFd(const int fd);
 
   private:
-    int mScreenX;
-    int mScreenY;
+    int mScreenX = 0;
+    int mScreenY = 0;
 };
 
 }  // namespace implementation
