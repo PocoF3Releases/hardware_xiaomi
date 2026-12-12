@@ -59,9 +59,12 @@ Sensors::Sensors() : mInitCheck(NO_INIT), mSensorModule(nullptr), mSensorDevice(
     if (UseMultiHal()) {
         mSensorModule = ::get_multi_hal_module_info();
     } else {
-        err = hw_get_module(SENSORS_HARDWARE_MODULE_ID, (hw_module_t const**)&mSensorModule);
+        const hw_module_t* module = nullptr;
+        err = hw_get_module(SENSORS_HARDWARE_MODULE_ID, &module);
+        // The legacy get_sensors_list callback requires a mutable module pointer.
+        mSensorModule = reinterpret_cast<sensors_module_t*>(const_cast<hw_module_t*>(module));
     }
-    if (mSensorModule == NULL) {
+    if (err == OK && mSensorModule == nullptr) {
         err = UNKNOWN_ERROR;
     }
 
