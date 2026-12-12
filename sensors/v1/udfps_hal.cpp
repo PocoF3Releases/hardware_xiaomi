@@ -68,8 +68,9 @@ static int udfps_read_state(int fd, int& pos_x, int& pos_y) {
     int rc, state = 0;
     char buf[64];
 
-    rc = udfps_read_line(fd, buf, sizeof(buf));
+    rc = udfps_read_line(fd, buf, sizeof(buf) - 1);
     if (rc > 0) {
+        buf[rc] = 0;
         rc = sscanf(buf, "%d,%d,%d", &pos_x, &pos_y, &state);
         if (rc != 3) {
             ALOGE("Failed to parse fp_state: %d", rc);
