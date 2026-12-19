@@ -9,6 +9,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
+        android:icon="@android:drawable/ic_lock_silent_mode_off"
         android:label="@string/app_name"
         android:persistent="true"
         android:defaultToDeviceProtectedStorage="true"
