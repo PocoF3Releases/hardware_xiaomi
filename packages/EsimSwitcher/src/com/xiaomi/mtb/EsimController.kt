@@ -7,6 +7,7 @@
 package com.xiaomi.mtb
 
 import android.app.ActivityThread
+import android.app.Application
 import android.content.Context
 import android.telephony.SubscriptionManager
 import android.util.Log
@@ -16,7 +17,11 @@ import java.lang.reflect.InvocationHandler
 import java.lang.reflect.Method
 import java.lang.reflect.Proxy
 
-class EsimController private constructor(private val context: Context) {
+class EsimApplication : Application() {
+    internal val controller by lazy { EsimController(this) }
+}
+
+class EsimController internal constructor(private val context: Context) {
 
     companion object {
         private const val TAG = "EsimController"
@@ -29,14 +34,8 @@ class EsimController private constructor(private val context: Context) {
         private const val QCRILHOOK_JAR_PATH = "/system_ext/framework/qcrilhook.jar"
         private const val QCRILHOOKCALLBACK_CLASS_NAME = "com.qualcomm.qcrilhook.QcRilHookCallback"
 
-        @Volatile private var instance: EsimController? = null
-
-        fun getInstance(context: Context): EsimController {
-            return instance
-                ?: synchronized(this) {
-                    instance ?: EsimController(context.applicationContext).also { instance = it }
-                }
-        }
+        fun getInstance(context: Context): EsimController =
+            (context.applicationContext as EsimApplication).controller
     }
 
     private var miRilHookCallbackClass: Class<*>? = null
