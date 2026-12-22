@@ -13,6 +13,9 @@
 #include <atomic>
 #include <hardware/hardware.h>
 #include <log/log.h>
+#include <mutex>
+#include <optional>
+#include <vector>
 #ifndef IMPL_V2
 #include "fingerprint.h"
 #else
@@ -83,6 +86,16 @@ class Session : public BnSession {
     void clearLockout(bool clearAttemptCounter);
     void startLockoutTimer(int64_t timeout, uint64_t generation);
     void lockoutTimerExpired(uint64_t generation);
+
+#ifndef IMPL_V2
+    void onRemovalResult(std::optional<int32_t> fid);
+
+    // The device removes one fingerprint at a time, but the framework takes the first
+    // onEnrollmentsRemoved callback as the answer to its whole request.
+    std::mutex mRemovalLock;
+    size_t mPendingRemovals = 0;
+    std::vector<int32_t> mRemovedIds;
+#endif
 
     // lockout timer
     std::atomic<uint64_t> mLockoutTimerGeneration{0};
