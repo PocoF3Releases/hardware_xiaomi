@@ -121,7 +121,13 @@ Return<void> SensorsSubHal::debug(const hidl_handle& fd, const hidl_vec<hidl_str
         return Void();
     }
 
-    FILE* out = fdopen(dup(fd->data[0]), "w");
+    const int outFd = dup(fd->data[0]);
+    FILE* out = outFd < 0 ? nullptr : fdopen(outFd, "w");
+    if (out == nullptr) {
+        ALOGE("%s: cannot write to fd: %d", __FUNCTION__, -errno);
+        if (outFd >= 0) close(outFd);
+        return Void();
+    }
 
     if (args.size() != 0) {
         fprintf(out,
