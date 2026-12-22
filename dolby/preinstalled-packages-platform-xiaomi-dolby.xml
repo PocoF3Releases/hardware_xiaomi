@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-License-Identifier: Apache-2.0
+-->
+<config>
+    <!-- The Dolby effect is device-wide, so profiles must not get their own controller. -->
+    <install-in-user-type package="co.aospa.dolby.xiaomi">
+        <install-in user-type="FULL" />
+    </install-in-user-type>
+</config>

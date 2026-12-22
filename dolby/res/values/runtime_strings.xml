@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="dolby_status_title">Dolby status</string>
+    <string name="dolby_status_unavailable">Dolby is not available right now</string>
+    <string name="dolby_status_off">Turned off</string>
+    <string name="dolby_status_communication">Paused for a call or voice chat</string>
+    <string name="dolby_status_restoring">Restoring your media sound</string>
+    <string name="dolby_status_control">Another app controls the sound</string>
+    <string name="dolby_status_media">Enabled for media</string>
+    <string name="dolby_status_bypassed">Not processing sound right now</string>
+    <string name="dolby_speaker_tuning_help">This only applies to the built-in speakers. Headphones and USB are tuned automatically.</string>
+    <string name="dolby_status_refresh">Refresh</string>
+    <string name="dolby_speaker_tuning_title">Speaker tuning</string>
+    <string name="dolby_speaker_tuning_auto">Automatic</string>
+    <string name="dolby_speaker_tuning_portrait">Portrait</string>
+    <string name="dolby_speaker_tuning_landscape">Landscape</string>
+    <string name="dolby_output_route">Media output: %1$s</string>
+    <string name="dolby_route_speaker">Speaker</string>
+    <string name="dolby_route_wired">Wired headphones</string>
+    <string name="dolby_route_bluetooth" translatable="false">Bluetooth</string>
+    <string name="dolby_route_usb">USB audio</string>
+</resources>
