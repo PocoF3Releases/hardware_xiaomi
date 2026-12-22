@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="dolby_status_title">Состояние Dolby</string>
+    <string name="dolby_status_unavailable">Dolby сейчас недоступен</string>
+    <string name="dolby_status_off">Выключено</string>
+    <string name="dolby_status_communication">Приостановлено на время звонка</string>
+    <string name="dolby_status_restoring">Звук восстанавливается после звонка</string>
+    <string name="dolby_status_control">Звуком управляет другое приложение</string>
+    <string name="dolby_status_media">Работает</string>
+    <string name="dolby_status_bypassed">Сейчас не обрабатывает звук</string>
+    <string name="dolby_speaker_tuning_help">Настройка действует только для встроенных динамиков. Для наушников и USB она выбирается автоматически.</string>
+    <string name="dolby_status_refresh">Обновить</string>
+    <string name="dolby_speaker_tuning_title">Настройка динамиков</string>
+    <string name="dolby_speaker_tuning_auto">Автоматически</string>
+    <string name="dolby_speaker_tuning_portrait">Вертикальное положение</string>
+    <string name="dolby_speaker_tuning_landscape">Горизонтальное положение</string>
+    <string name="dolby_output_route">Вывод звука: %1$s</string>
+    <string name="dolby_route_speaker">Динамик</string>
+    <string name="dolby_route_wired">Проводные наушники</string>
+    <string name="dolby_route_usb">USB-аудио</string>
+
+    <string name="dolby_game_summary_compact">Улучшает звук выбранных игр в поддерживаемых наушниках.</string>
+    <string name="dolby_profiles_help_compact">Сохраните свои настройки звука и эквалайзера в отдельном профиле.</string>
+    <string name="dolby_bass_summary_compact">Усиливает низкие частоты.</string>
+    <string name="dolby_volume_summary_compact">Выравнивает тихие и громкие фрагменты.</string>
+    <string name="dolby_category_tone">Тембр</string>
+    <string name="dolby_category_voice">Голос и громкость</string>
+    <string name="dolby_category_surround">Объёмный звук</string>
+    <string name="dolby_virtual_bass">Виртуальный бас</string>
+    <string name="dolby_virtual_bass_summary">Имитирует глубокий бас на встроенных динамиках.</string>
+    <string name="dolby_reverb_suppression">Подавление эха</string>
+    <string name="dolby_reverb_summary">Убирает эхо помещения, чтобы речь звучала чётче.</string>
+    <string name="dolby_ieq_amount">Сила умного эквалайзера</string>
+    <string name="dolby_dialogue_ducking">Приглушение фона</string>
+    <string name="dolby_hp_distance">Расстояние до виртуальных динамиков</string>
+    <string name="dolby_geq_enable">Графический эквалайзер</string>
+    <string name="dolby_geq_enable_summary">Применяет кривую со вкладки «Эквалайзер».</string>
+    <string name="dolby_reverb_amount">Сила подавления эха</string>
+    <string name="dolby_volume_amount">Сила выравнивания</string>
+    <string name="dolby_category_games">Игры</string>
+    <string name="dolby_geq_bypassed">Графический эквалайзер выключен: кривая сохранена, но не применяется.</string>
+    <string name="dolby_geq_turn_on">Включить</string>
+</resources>

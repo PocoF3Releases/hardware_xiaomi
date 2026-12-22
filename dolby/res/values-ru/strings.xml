@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2023-25 Paranoid Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+
+    <!-- Dolby Atmos -->
+    <string name="dolby_enable">Использовать Dolby Atmos</string>
+    <string name="dolby_profile_title">Выберите профиль</string>
+    <string name="dolby_preset">Графический эквалайзер</string>
+    <string name="dolby_off">Выкл.</string>
+    <string name="dolby_on">Вкл.</string>
+    <string name="dolby_on_with_profile">Вкл. (%1$s)</string>
+    <string name="dolby_bass_enhancer">Усиление басов</string>
+    <string name="dolby_dialogue_enhancer">Усиление диалогов</string>
+    <string name="dolby_spk_virtualizer">Объёмный звук динамиков</string>
+    <string name="dolby_hp_virtualizer">Объёмный звук в наушниках</string>
+    <string name="dolby_volume_leveler">Выравнивание громкости</string>
+    <string name="dolby_reset_all">Сбросить все профили</string>
+    <string name="dolby_reset_all_message">Вернуть заводские настройки всех профилей?</string>
+
+    <!-- Dolby profiles -->
+    <string name="dolby_profile_dynamic">Динамический</string>
+    <string name="dolby_profile_video">Фильмы и видео</string>
+    <string name="dolby_profile_music">Музыка</string>
+    <string name="dolby_profile_voice">Голос</string>
+    <string name="dolby_profile_custom">Свой</string>
+
+    <!-- Dolby equalizer presets -->
+    <string name="dolby_preset_default">Ровный</string>
+    <string name="dolby_preset_rock">Рок</string>
+    <string name="dolby_preset_jazz">Джаз</string>
+    <string name="dolby_preset_pop">Поп</string>
+    <string name="dolby_preset_classical">Классика</string>
+    <string name="dolby_preset_hiphop">Хип-хоп</string>
+    <string name="dolby_preset_blues">Блюз</string>
+    <string name="dolby_preset_electronic">Электронная</string>
+    <string name="dolby_preset_metal">Металл</string>
+    <string name="dolby_preset_custom">Свой</string>
+
+    <!-- Dolby equalizer UI -->
+    <string name="dolby_geq_preset">Пресет</string>
+    <string name="dolby_geq_preset_name">Название пресета</string>
+    <string name="dolby_geq_new_preset">Новый пресет</string>
+    <string name="dolby_geq_rename_preset">Переименовать пресет</string>
+    <string name="dolby_geq_delete_preset">Удалить пресет</string>
+    <string name="dolby_geq_delete_preset_prompt">Удалить этот пресет?</string>
+    <string name="dolby_geq_reset_gains">Сбросить эквалайзер</string>
+    <string name="dolby_geq_reset_gains_prompt">Обнулить усиление всех полос текущего эквалайзера?</string>
+    <string name="dolby_geq_preset_name_exists">Пресет с таким названием уже существует.</string>
+    <string name="dolby_geq_preset_name_too_long">Название пресета слишком длинное.</string>
+
+    <!-- Dolby intelligent EQ -->
+    <string name="dolby_ieq">Умный эквалайзер</string>
+    <string name="dolby_balanced">Сбалансированный</string>
+    <string name="dolby_warm">Тёплый</string>
+    <string name="dolby_detailed">Детализированный</string>
+
+    <string name="dolby_reset_profile">Сбросить текущий профиль</string>
+    <string name="dolby_reset_profile_message">Восстановить заводские настройки текущего профиля? Сохранённые пресеты эквалайзера останутся.</string>
+    <string name="dolby_setting_failed">Не удалось применить настройку Dolby. Повторите попытку.</string>
+    <string name="dolby_geq_gain_db">%1$+.2f дБ</string>
+    <string name="dolby_speaker_summary">Создаёт объёмное звучание через встроенные динамики.</string>
+    <string name="dolby_headphone_summary">Создаёт объёмное звучание в наушниках.</string>
+    <string name="dolby_dialogue_summary">Выделяет речь и вокал.</string>
+    <string name="dolby_dialogue_strength_title">Сила усиления диалогов</string>
+    <string name="dolby_tuning_help">Настройки сохраняются отдельно для каждого профиля. Если звук меняется сам по себе, выключите умный эквалайзер: он подстраивает звук вместе с графическим.</string>
+    <string name="dolby_geq_profile_heading">Профиль: %1$s</string>
+    <string name="dolby_geq_band_frequency">Полоса %1$d · %2$d Гц</string>
+    <string name="dolby_geq_graph_hint">Коснитесь точки и ведите её вверх или вниз.</string>
+    <string name="dolby_geq_graph_description">График 20-полосного эквалайзера. Частота возрастает слева направо, усиление — от −%1$.2f до +%2$.2f дБ. Для точной настройки используйте элементы управления полосой ниже.</string>
+    <string name="dolby_geq_previous_band">Предыдущая полоса частот</string>
+    <string name="dolby_geq_next_band">Следующая полоса частот</string>
+    <string name="dolby_geq_band_counter">Полоса %1$d из %2$d</string>
+    <string name="dolby_geq_preset_actions">Действия с пресетом</string>
+    <string name="dolby_nav_main">Главная</string>
+    <string name="dolby_nav_settings">Настройки</string>
+    <string name="dolby_nav_equalizer">Эквалайзер</string>
+    <string name="dolby_view_curve">Кривая</string>
+    <string name="dolby_view_sliders">Ползунки</string>
+    <string name="dolby_profiles_title">Свои профили</string>
+    <string name="dolby_profile_create">Создать профиль</string>
+    <string name="dolby_profile_name">Название профиля</string>
+    <string name="dolby_profile_base">Базовый профиль</string>
+    <string name="dolby_profile_based_on">На основе: %1$s</string>
+    <string name="dolby_profile_name_invalid">Введите название длиной от 1 до 50 символов.</string>
+    <string name="dolby_profile_name_exists">Профиль с таким названием уже существует.</string>
+    <string name="dolby_profile_rename">Переименовать профиль</string>
+    <string name="dolby_profile_delete">Удалить профиль</string>
+    <string name="dolby_profile_delete_message">Удалить «%1$s» и его сохранённые настройки? Если профиль активен, будет выбран его базовый профиль.</string>
+    <string name="dolby_profile_empty">Своих профилей пока нет</string>
+    <string name="dolby_profile_activate">Использовать профиль</string>
+    <string name="dolby_profile_active">Активен</string>
+
+    <!-- HyperOS game audio effect -->
+    <string name="game_effect_title">Улучшение звука в играх</string>
+    <string name="game_effect_active">Работает: %1$s</string>
+    <string name="game_effect_manage">Список игр</string>
+    <string name="game_effect_search">Поиск приложений</string>
+    <string name="game_effect_no_apps">Подходящих приложений нет</string>
+    <string name="game_effect_tune">Настроить игровой звук</string>
+    <string name="game_effect_low_freq">Усиление низких частот</string>
+    <string name="game_effect_vocal">Усиление голоса</string>
+    <string name="game_effect_footstep">Усиление шагов</string>
+    <string name="game_effect_sound_field">Расширение звукового поля</string>
+    <string name="game_effect_reset_defaults">Сбросить</string>
+    <string name="game_effect_not_supported">Телефон не поддерживает улучшение звука в играх.</string>
+</resources>
