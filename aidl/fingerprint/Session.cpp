@@ -122,10 +122,16 @@ ndk::ScopedAStatus Session::removeEnrollments(const std::vector<int32_t>& enroll
     }
 
 #ifndef IMPL_V2
+    {
+        std::lock_guard<std::mutex> lock(mRemovalLock);
+        mPendingRemovals = enrollmentIds.size();
+        mRemovedIds.clear();
+    }
     for (int32_t fid : enrollmentIds) {
         int error = mDevice->remove(mDevice, mUserId, fid);
         if (error) {
             ALOGE("remove failed: %d", error);
+            onRemovalResult(std::nullopt);
         }
     }
 #else
@@ -371,6 +377,20 @@ void Session::lockoutTimerExpired(uint64_t generation) {
     }
 }
 
+#ifndef IMPL_V2
+void Session::onRemovalResult(std::optional<int32_t> fid) {
+    std::vector<int32_t> removed;
+    {
+        std::lock_guard<std::mutex> lock(mRemovalLock);
+        if (fid) mRemovedIds.push_back(*fid);
+        if (mPendingRemovals > 0 && --mPendingRemovals > 0) return;
+        removed.swap(mRemovedIds);
+    }
+    // An empty list tells the framework that nothing could be removed.
+    mCb->onEnrollmentsRemoved(removed);
+}
+#endif
+
 void Session::notify(const fingerprint_msg_t* msg) {
     // const uint64_t devId = reinterpret_cast<uint64_t>(mDevice);
     switch (msg->type) {
@@ -379,6 +399,9 @@ void Session::notify(const fingerprint_msg_t* msg) {
             Error result = VendorErrorFilter(msg->data.error, &vendorCode);
             ALOGD("onError(%hhd, %d)", result, vendorCode);
             mCb->onError(result, vendorCode);
+#ifndef IMPL_V2
+            if (result == Error::UNABLE_TO_REMOVE) onRemovalResult(std::nullopt);
+#endif
         } break;
         case FINGERPRINT_ACQUIRED: {
             int32_t vendorCode = 0;
@@ -411,9 +434,7 @@ void Session::notify(const fingerprint_msg_t* msg) {
 #ifndef IMPL_V2
             ALOGD("onRemove(fid=%d, gid=%d, rem=%d)", msg->data.removed.finger.fid,
                   msg->data.removed.finger.gid, msg->data.removed.remaining_templates);
-            std::vector<int> enrollments;
-            enrollments.push_back(msg->data.removed.finger.fid);
-            mCb->onEnrollmentsRemoved(enrollments);
+            onRemovalResult(msg->data.removed.finger.fid);
 #else
             std::vector<int32_t> enrollments;
             enrollments.reserve(NUM_FINGERS);

@@ -32,6 +32,7 @@ Limits: the RichTap interface for apps is not supported, nor are frequency contr
 
 ## Other changes
 
+- **Fingerprint:** deleting all fingerprints removes every entry from the list, not only the first. Canceling no longer answers twice, and the service handles restarts and lockouts more safely.
 - **Speaker volume:** `DSPVolumeSynchronizer` tells the sound chip the media volume so it can limit bass when loud. It now also follows a change of output and an audio restart.
 
 ## Use it
