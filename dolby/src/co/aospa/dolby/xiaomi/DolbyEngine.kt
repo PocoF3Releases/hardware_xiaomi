@@ -884,18 +884,6 @@ internal class DolbyEngine(
         dolbyEffect.setDapParameter(DsParam.GEQ_BAND_GAINS, gains, profile)
     }
 
-    fun getPresetName(): String {
-        val preset = getPreset()
-        val presets = context.resources.getStringArray(R.array.dolby_preset_values)
-        val userPresets = context.getSharedPreferences(PREF_PRESETS, Context.MODE_PRIVATE)
-        return if (presets.contains(preset)) {
-            context.resources.getStringArray(R.array.dolby_preset_entries)[presets.indexOf(preset)]
-        } else {
-            userPresets.all.entries.firstOrNull { it.value == preset }?.key
-                ?: context.getString(R.string.dolby_preset_custom)
-        }
-    }
-
     fun getHeadphoneVirtEnabled(profile: Int = profiles.requireProfile(activeProfileKey).base) =
         dolbyEffect.getDapParameterBool(DsParam.HEADPHONE_VIRTUALIZER, profile).also {
             dlog(TAG, "getHeadphoneVirtEnabled: $it")

@@ -64,7 +64,6 @@ class DolbyConstants {
         val VOLUME_AMOUNT_RANGE = 0..10
         val DIALOGUE_DUCKING_RANGE = 0..16
         val HP_DISTANCE_RANGE = 4..64
-        const val PREF_RESET = "dolby_reset"
 
         val PROFILE_SPECIFIC_PREFS = setOf(
             PREF_PRESET,
