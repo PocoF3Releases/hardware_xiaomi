@@ -90,10 +90,6 @@ class EqualizerRepository(
     suspend fun editBandGains(key: String, transform: (List<BandGain>) -> List<BandGain>) =
         dolbyController.editEqualizer(key, transform)
 
-    suspend fun setBandGains(key: String, bandGains: List<BandGain>) = withContext(Dispatchers.IO) {
-        dolbyController.saveEqualizer(key, serializeGains(bandGains))
-    }
-
     suspend fun addPreset(preset: Preset) = withContext(Dispatchers.IO) {
         dlog(TAG, "addPreset($preset)")
         presetsSharedPrefs.edit { putString(preset.name, serializeGains(preset.bandGains)) }

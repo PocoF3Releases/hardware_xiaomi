@@ -285,13 +285,6 @@ internal class GameEffectController private constructor(context: Context) {
         handler.post { publish(error = false) }
     }
 
-    fun resetTuning(packageName: String) {
-        check(backend.supportsTuning) { "This backend uses OEM game tuning" }
-        prefs.edit { remove(tuningKey(packageName)) }
-        scheduleReconcile(0)
-        handler.post { publish(error = false) }
-    }
-
     private fun scheduleReconcile(delayMs: Long, newEvent: Boolean = true) {
         if (!supported) return
         if (newEvent) reconcileRevision.incrementAndGet()
