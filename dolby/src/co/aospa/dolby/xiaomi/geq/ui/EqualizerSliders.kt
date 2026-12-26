@@ -130,7 +130,7 @@ internal fun EqualizerSliders(
                                 // Pointer ownership is resolved once by the row, before child hit targets.
                                 // Material semantics and keyboard adjustment remain available per band.
                                 CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-                                    VerticalSlider(state = state, reverseDirection = true, enabled = enabled,
+                                    VerticalSlider(state = state, topToBottom = false, enabled = enabled,
                                         interactionSource = source,
                                         modifier = Modifier.width(cellWidth).height(sliderHeight.coerceIn(120.dp, 240.dp))
                                             .semantics { contentDescription = label },
